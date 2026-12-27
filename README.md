@@ -2,7 +2,9 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+Use Node.js 24 for the storefront and Sanity Studio. Install each project separately with `npm ci` in the root and in `sanity-project/`. Run `npm run build` in each directory to check the production builds.
+
+To start the storefront, run the development server:
 
 ```bash
 npm run dev
