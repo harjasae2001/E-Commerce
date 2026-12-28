@@ -10,7 +10,6 @@ import { TiDeleteOutline } from "react-icons/ti";
 import { toast } from "react-hot-toast";
 import { urlFor } from "../lib/client";
 import { useStateContext } from "../context/StateContext";
-import getStripe from "../lib/getStripe";
 const Cart = () => {
   const cartRef = useRef();
   const {
@@ -22,23 +21,19 @@ const Cart = () => {
     onRemove,
   } = useStateContext();
   const handleCheckout = async () => {
-    const stripe = await getStripe();
-
-    const response = await fetch("/api/stripe", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(cartItems),
-    });
-
-    if (response.statusCode === 500) return;
-
-    const data = await response.json();
-
-    toast.loading("Redirecting...");
-
-    stripe.redirectToCheckout({ sessionId: data.id });
+    try {
+      const response = await fetch("/api/stripe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cartItems),
+      });
+      if (!response.ok) throw new Error();
+      const { url } = await response.json();
+      if (!url || new URL(url).protocol !== "https:") throw new Error();
+      window.location.assign(url);
+    } catch {
+      toast.error("Checkout is unavailable. Please try again later.");
+    }
   };
   return (
     <div className="cart-wrapper" ref={cartRef}>

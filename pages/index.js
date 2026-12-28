@@ -1,5 +1,5 @@
 import React from "react";
-import { client } from "../lib/client";
+import { client } from "../lib/sanity.server";
 import { Product, FooterBanner, HeroBanner } from "../components";
 const Home = ({ products, bannerData }) => {
   return (
