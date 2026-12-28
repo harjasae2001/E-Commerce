@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
+## Server configuration
+
+Copy `.env.example` to `.env.local` for local use. Set `STRIPE_SECRET_KEY`
+in the server environment for checkout and use a test key in development.
+Set `SANITY_TOKEN` only if the dataset requires authenticated reads. Use a
+read-only token. The image builder uses public project metadata only.
+
+Set the same names in Vercel for each applicable environment and redeploy
+after changes. Never use a public prefix for either secret. Replace any
+previously committed key at the provider. Checkout redirects to the hosted
+URL from Stripe and requires no browser key.
+
 ## Getting Started
 
 Use Node.js 24 for the storefront and Sanity Studio. Install each project separately with `npm ci` in the root and in `sanity-project/`. Run `npm run build` in each directory to check the production builds.

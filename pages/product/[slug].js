@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { client, urlFor } from "../../lib/client";
+import { client } from "../../lib/sanity.server";
+import { urlFor } from "../../lib/client";
 import {
   AiOutlineMinus,
   AiOutlinePlus,
@@ -118,9 +119,10 @@ export const getStaticPaths = async () => {
 };
 
 export const getStaticProps = async ({ params: { slug } }) => {
-  const query = `*[_type == "product" && slug.current == '${slug}'][0]`;
+  const query = `*[_type == "product" && slug.current == $slug][0]`;
   const productsQuery = '*[_type == "product"]';
-  const product = await client.fetch(query);
+  const product = await client.fetch(query, { slug });
+  if (!product) return { notFound: true };
   const products = await client.fetch(productsQuery);
 
   return {
